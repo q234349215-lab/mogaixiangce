@@ -148,6 +148,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -1061,7 +1062,13 @@ internal fun GalleryScaffold(
                     .padding(horizontal = 10.dp, vertical = 4.dp)
                     .clip(RoundedCornerShape(28.dp))
                     .background(
-                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.80f),
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.White.copy(alpha = if (isDarkTheme) 0.16f else 0.62f),
+                                MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+                            )
+                        ),
                         RoundedCornerShape(28.dp)
                     )
                     .border(
@@ -2386,43 +2393,80 @@ internal fun GalleryScaffold(
         )
     ) {
         Surface(
-            // A lighter translucent shell lets the photo content subtly show through.
-            // Keep the effect on this small navigation surface only; never blur the grid.
-            color = if (isAmoled) Color(0xFF17171B).copy(alpha = 0.78f)
-                else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f),
+            // Layered glass treatment: translucent tint, cool lower edge, and a bright
+            // specular highlight. Kept on this small dock so the photo grid stays fast.
+            color = if (isAmoled) Color(0xFF11131A).copy(alpha = 0.54f)
+                else MaterialTheme.colorScheme.surface.copy(alpha = 0.48f),
             contentColor = MaterialTheme.colorScheme.onSurface,
             shape = RoundedCornerShape(32.dp),
-            shadowElevation = 12.dp,
-            tonalElevation = 2.dp,
+            shadowElevation = 18.dp,
+            tonalElevation = 1.dp,
             border = BorderStroke(
                 width = 1.dp,
-                color = Color.White.copy(alpha = if (isAmoled) 0.24f else 0.48f)
+                brush = Brush.verticalGradient(
+                    listOf(
+                        Color.White.copy(alpha = 0.82f),
+                        Color.White.copy(alpha = 0.28f),
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)
+                    )
+                )
             ),
             modifier = Modifier.widthIn(max = 500.dp)
         ) {
-            NavigationBar(
-                containerColor = Color.Transparent,
-                windowInsets = WindowInsets(0, 0, 0, 0),
-                modifier = Modifier
-                    .padding(horizontal = 12.dp)
-                    .height(if (floatingNavShowsLabels) 72.dp else 64.dp)
-            ) {
-                visibleTabs.forEachIndexed { index, tab ->
-                    val isSelected = navVisibleTab == tab
-                    val icon = if (tab == GalleryTab.MEDIA) mediaTabIcon(mediaFilter) else tab.icon
-                    val label = if (tab == GalleryTab.MEDIA) mediaTabLabel else stringResource(tab.labelRes)
-                    NavigationBarItem(
-                        selected = isSelected,
-                        onClick = { handleTabSelected(index) },
-                        icon = { AnimatedNavigationIcon(icon, isSelected, label, tiltEnabled = settings.tiltNavIcons) },
-                        label = if (floatingNavShowsLabels) {
-                            { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        } else {
-                            null
-                        },
-                        alwaysShowLabel = floatingNavAlwaysShowLabels,
-                    )
+            Box {
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color.White.copy(alpha = if (isAmoled) 0.19f else 0.34f),
+                                    MaterialTheme.colorScheme.surface.copy(alpha = 0.04f),
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.09f)
+                                )
+                            )
+                        )
+                )
+                NavigationBar(
+                    containerColor = Color.Transparent,
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                    modifier = Modifier
+                        .padding(horizontal = 12.dp)
+                        .height(if (floatingNavShowsLabels) 72.dp else 64.dp)
+                ) {
+                    visibleTabs.forEachIndexed { index, tab ->
+                        val isSelected = navVisibleTab == tab
+                        val icon = if (tab == GalleryTab.MEDIA) mediaTabIcon(mediaFilter) else tab.icon
+                        val label = if (tab == GalleryTab.MEDIA) mediaTabLabel else stringResource(tab.labelRes)
+                        NavigationBarItem(
+                            selected = isSelected,
+                            onClick = { handleTabSelected(index) },
+                            icon = { AnimatedNavigationIcon(icon, isSelected, label, tiltEnabled = settings.tiltNavIcons) },
+                            label = if (floatingNavShowsLabels) {
+                                { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                            } else {
+                                null
+                            },
+                            alwaysShowLabel = floatingNavAlwaysShowLabels,
+                        )
+                    }
                 }
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(1.5.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    Color.White.copy(alpha = 0.04f),
+                                    Color.White.copy(alpha = 0.92f),
+                                    Color.White.copy(alpha = 0.20f),
+                                    Color.White.copy(alpha = 0.72f),
+                                    Color.White.copy(alpha = 0.03f)
+                                )
+                            )
+                        )
+                )
             }
         }
     }
