@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App & General -->
-    <string name="app_name">Iris Gallery</string>
+    <string name="app_name">相册</string>
     <string name="app_description">Tamamen çevrimdışı, botanikten ilham alan Android medya galerisi</string>
     <string name="version_format">Sürüm %1$s (Yapı %2$d)</string>
 
