@@ -1493,9 +1493,10 @@ internal fun PhotoViewer(
                     )
                 }
                 Surface(
-                    color = Color.Black.copy(alpha = 0.65f),
+                    color = Color.Black.copy(alpha = 0.52f),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
+                    shadowElevation = 6.dp,
                     modifier = Modifier.height(48.dp),
                 ) {
                     LazyRow(
@@ -1621,9 +1622,11 @@ internal fun PhotoViewer(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.80f),
                 shape = RoundedCornerShape(32.dp),
-                tonalElevation = 8.dp,
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.26f)),
+                tonalElevation = 6.dp,
+                shadowElevation = 10.dp,
             ) {
               val isFav = current.id in favorites || (current.pairedRaw != null && current.pairedRaw.id in favorites)
               val favScale by animateFloatAsState(
