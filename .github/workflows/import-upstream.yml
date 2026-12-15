@@ -1,0 +1,49 @@
+name: Import upstream Iris Gallery
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-upstream.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Checkout upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: MohamadOday/iris-gallery
+          path: upstream
+          fetch-depth: 1
+      - name: Copy source tree
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-upstream.yml' upstream/ ./
+          cat > README.md <<'EOF'
+          # 相册
+
+          基于 [Iris Gallery](https://github.com/MohamadOday/iris-gallery) 的 Android 相册项目。
+          当前仓库用于中文化与透明液态玻璃界面改造。
+
+          ## 构建
+
+          使用 Android Studio 打开项目，或运行：
+
+          ```bash
+          ./gradlew assembleDebug
+          ```
+          EOF
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import upstream Iris Gallery source"
+            git push origin HEAD:main
+          fi
