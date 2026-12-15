@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App & General -->
-    <string name="app_name">معرض Iris</string>
+    <string name="app_name">相册</string>
     <string name="app_description">معرض وسائط أندرويد دون إنترنت، مستوحى من زهرة السوسن</string>
     <string name="version_format">الإصدار %1$s (البناء %2$d)</string>
 
