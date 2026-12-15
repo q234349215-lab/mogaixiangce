@@ -81,7 +81,7 @@ internal fun buildVaultAlbums(
     albumSort: AlbumSort,
     dateSource: TimelineDateSource = TimelineDateSource.DATE_TAKEN,
 ): List<MediaAlbum> {
-    val albums = lockedMedia.groupBy { it.bucketName.ifBlank { "Locked" } }.map { (bucketName, list) ->
+    val albums = lockedMedia.groupBy { it.bucketName.ifBlank { "私密相册" } }.map { (bucketName, list) ->
         val sorted = sortVaultMediaList(list, MediaSort.DATE_DESC, dateSource)
         MediaAlbum(
             id = bucketName.hashCode().toLong(),
@@ -188,7 +188,7 @@ internal fun VaultContent(
     val currentAlbumMedia = remember(selectedLockedAlbum, lockedMedia, vaultMediaSort, searchQuery, settings.timelineDateSource) {
         if (selectedLockedAlbum == null) emptyList()
         else {
-            val matching = lockedMedia.filter { it.bucketName.ifBlank { "Locked" } == selectedLockedAlbum }
+            val matching = lockedMedia.filter { it.bucketName.ifBlank { "私密相册" } == selectedLockedAlbum }
             filterMediaList(sortVaultMediaList(matching, vaultMediaSort, settings.timelineDateSource), searchQuery)
         }
     }
