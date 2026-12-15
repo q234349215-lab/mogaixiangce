@@ -436,7 +436,7 @@ internal fun PhotoDetailsSheet(
                     }
                     val mp = if (image.width > 0 && image.height > 0) (image.width * image.height) / 1_000_000.0 else 0.0
                     val resText = if (image.isSvg) {
-                        if (image.width > 0 && image.height > 0) "${image.width} × ${image.height} (Vector)" else "Scalable Vector"
+                        if (image.width > 0 && image.height > 0) "${image.width} × ${image.height}（矢量图）" else "可缩放矢量图"
                     } else if (mp > 0) {
                         "${image.width} × ${image.height} (%.1f MP)".format(Locale.US, mp)
                     } else {
