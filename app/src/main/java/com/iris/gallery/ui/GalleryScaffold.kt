@@ -1813,7 +1813,9 @@ internal fun GalleryScaffold(
         error != null && images.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { Text(error) }
         else -> HorizontalPager(
           state = tabPagerState,
-          beyondViewportPageCount = (visibleTabs.size - 1).coerceIn(0, 4),
+          // Keep only the active tab composed; preloading every gallery tab creates
+          // multiple off-screen grids and thumbnail decode work on memory-constrained phones.
+          beyondViewportPageCount = 0,
           userScrollEnabled = selectedIds.isEmpty() &&
               selectedAlbum == null &&
               selectedAlbumGroupId == null &&
