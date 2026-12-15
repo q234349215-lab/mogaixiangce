@@ -16,7 +16,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -182,7 +183,7 @@ fun PicPickScreen() {
                         Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(current.date)), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(10.dp))
                         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            AnimatedContent(targetState = current.uri, transitionSpec = { spring() togetherWith spring() }, label = "photo") { uri ->
+                            AnimatedContent(targetState = current.uri, transitionSpec = { slideInHorizontally { it } togetherWith slideOutHorizontally { -it } }, label = "photo") { uri ->
                                 AsyncImage(model = uri, contentDescription = current.name, contentScale = ContentScale.Fit,
                                     modifier = Modifier.fillMaxWidth().fillMaxHeight().clip(RoundedCornerShape(24.dp))
                                         .background(MaterialTheme.colorScheme.surfaceVariant)
