@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App & General -->
-    <string name="app_name">Iris Gallery</string>
+    <string name="app_name">相册</string>
     <string name="app_description">Galería multimedia para Android, 100% sin conexión e inspirada en la botánica</string>
     <string name="version_format">Versión %1$s (Compilación %2$d)</string>
 
