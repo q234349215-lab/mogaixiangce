@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App & General -->
-    <string name="app_name">Iris Gallery</string>
+    <string name="app_name">相册</string>
     <string name="app_description">植物のアイリスに着想を得た、完全オフラインのAndroidメディアギャラリー</string>
     <string name="version_format">バージョン %1$s (ビルド %2$d)</string>
 
