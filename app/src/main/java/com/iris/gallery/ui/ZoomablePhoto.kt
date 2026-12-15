@@ -397,16 +397,16 @@ internal fun ZoomablePhoto(
                                     }
                                     if (isRotating) {
                                         totalRotation += rotationChange
-                                        coroutineScope.launch {
-                                            rotationAnim.snapTo(totalRotation)
-                                        }
+                                        rotationAnim.snapTo(totalRotation)
                                     }
                                 }
 
-                                coroutineScope.launch {
-                                    scaleAnim.snapTo(nextScale)
-                                    offsetAnim.snapTo(nextOffset)
-                                }
+                                // Gesture handling is already running in a suspend pointer scope.
+                                // Snap directly instead of launching a new coroutine for every
+                                // motion event; this prevents a backlog of stale transform updates
+                                // that can appear as jitter/ghosting during fast pinch gestures.
+                                scaleAnim.snapTo(nextScale)
+                                offsetAnim.snapTo(nextOffset)
                                 onZoomChanged(nextScale > 1.01f || (isRotating && kotlin.math.abs(rotationAnim.value % 360f) > 5f))
                                 if (isTransforming) event.changes.forEach { it.consume() }
                             } else if (pointersDown == 1 && scale <= 1.02f && !isRotating) {
