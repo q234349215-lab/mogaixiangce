@@ -83,6 +83,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -131,6 +132,7 @@ internal fun ZoomablePhoto(
     val offsetAnim = remember(image.id) { Animatable(Offset.Zero, Offset.VectorConverter) }
     val rotationAnim = remember(image.id) { Animatable(0f) }
     val coroutineScope = rememberCoroutineScope()
+    var transformJob by remember { mutableStateOf<Job?>(null) }
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
 
     LaunchedEffect(image.id) {
@@ -397,17 +399,20 @@ internal fun ZoomablePhoto(
                                     }
                                     if (isRotating) {
                                         totalRotation += rotationChange
-                                        rotationAnim.snapTo(totalRotation)
                                     }
                                 }
 
-                                // Gesture handling is already running in a suspend pointer scope.
-                                // Snap directly instead of launching a new coroutine for every
-                                // motion event; this prevents a backlog of stale transform updates
-                                // that can appear as jitter/ghosting during fast pinch gestures.
-                                scaleAnim.snapTo(nextScale)
-                                offsetAnim.snapTo(nextOffset)
-                                onZoomChanged(nextScale > 1.01f || (isRotating && kotlin.math.abs(rotationAnim.value % 360f) > 5f))
+                                // Keep only the newest transform update. Cancelling the previous
+                                // frame prevents a queue of stale animation jobs during fast pinches.
+                                transformJob?.cancel()
+                                val rotationTarget = totalRotation
+                                val shouldRotate = isRotating
+                                transformJob = coroutineScope.launch {
+                                    scaleAnim.snapTo(nextScale)
+                                    offsetAnim.snapTo(nextOffset)
+                                    if (shouldRotate) rotationAnim.snapTo(rotationTarget)
+                                }
+                                onZoomChanged(nextScale > 1.01f || (isRotating && kotlin.math.abs(totalRotation % 360f) > 5f))
                                 if (isTransforming) event.changes.forEach { it.consume() }
                             } else if (pointersDown == 1 && scale <= 1.02f && !isRotating) {
                                 val panChange = event.calculatePan()
