@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 1
       - name: Copy source tree
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-upstream.yml' upstream/ ./
+          rsync -a --exclude='.git' --exclude='.github/workflows/import-upstream.yml' --exclude='upstream/' upstream/ ./
           cat > README.md <<'EOF'
           # 相册
 
