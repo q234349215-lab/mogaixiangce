@@ -47,6 +47,13 @@ import com.iris.gallery.data.isSvg
 import com.iris.gallery.data.livpJpegCacheFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+
+// Keep thumbnail decoding bounded: a fast fling must not start dozens of heavy decoders at once.
+private object ThumbnailDecodeLimiter {
+    val semaphore = Semaphore(permits = 3)
+}
 
 object ThumbnailCache {
     private val maxKilobytes = (Runtime.getRuntime().maxMemory() / 1024 / 4).toInt() // 25% heap
@@ -368,13 +375,13 @@ fun MediaThumbnail(
     val cached = remember(cacheKey) { ThumbnailCache.get(cacheKey) }
     var bitmap by remember(cacheKey) { mutableStateOf(cached) }
     val cachedHdr = remember(image.id) { ThumbnailCache.isHdr(image.id) ?: false }
-    var isHdr by remember(image.id) { mutableStateOf(cachedHdr) }
-    val cachedDepth = remember(image.id) { ThumbnailCache.isDepth(image.id) ?: false }
-    var isDepth by remember(image.id) { mutableStateOf(cachedDepth) }
+    // Prefer the decoded bitmap's gainmap metadata; don't open and scan every file during grid scrolling.
+    val isHdr = cachedHdr || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && bitmap?.hasGainmap() == true)
+    val isDepth = remember(image.id) { ThumbnailCache.isDepth(image.id) ?: false }
 
     if (bitmap == null) {
         LaunchedEffect(cacheKey, image.uri, image.sizeBytes, image.dateModified) {
-            val loaded = withContext(Dispatchers.IO) { loadThumbnail(context, image, targetSizePx) }
+            val loaded = withContext(Dispatchers.IO) { ThumbnailDecodeLimiter.semaphore.withPermit { loadThumbnail(context, image, targetSizePx) } }
             if (loaded != null) {
                 bitmap = loaded
             } else {
@@ -408,32 +415,6 @@ fun MediaThumbnail(
                 if (isGhost) {
                     onInvalidMedia?.invoke(image)
                 }
-            }
-        }
-    }
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !image.isVideo && !image.isRaw && !image.isGif) {
-        val knownHdr = ThumbnailCache.isHdr(image.id)
-        if (knownHdr != null) {
-            if (isHdr != knownHdr) isHdr = knownHdr
-        } else {
-            LaunchedEffect(image.id) {
-                val detected = withContext(Dispatchers.IO) { checkIsUltraHdrFast(context, image) }
-                ThumbnailCache.setHdr(image.id, detected)
-                isHdr = detected
-            }
-        }
-    }
-
-    if (!image.isVideo && !image.isRaw && !image.isGif && !image.isSvg && !image.isMotionPhoto) {
-        val knownDepth = ThumbnailCache.isDepth(image.id)
-        if (knownDepth != null) {
-            if (isDepth != knownDepth) isDepth = knownDepth
-        } else {
-            LaunchedEffect(image.id) {
-                val detected = withContext(Dispatchers.IO) { checkIsDepthPhotoFast(context, image) }
-                ThumbnailCache.setDepth(image.id, detected)
-                isDepth = detected
             }
         }
     }
