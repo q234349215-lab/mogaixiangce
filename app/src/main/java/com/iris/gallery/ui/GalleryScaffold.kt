@@ -2372,14 +2372,17 @@ internal fun GalleryScaffold(
         )
     ) {
         Surface(
-            color = if (isAmoled) Color.Black.copy(alpha = 0.92f) else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
+            // A lighter translucent shell lets the photo content subtly show through.
+            // Keep the effect on this small navigation surface only; never blur the grid.
+            color = if (isAmoled) Color(0xFF17171B).copy(alpha = 0.78f)
+                else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f),
             contentColor = MaterialTheme.colorScheme.onSurface,
             shape = RoundedCornerShape(32.dp),
-            shadowElevation = 8.dp,
-            tonalElevation = 4.dp,
+            shadowElevation = 12.dp,
+            tonalElevation = 2.dp,
             border = BorderStroke(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isAmoled) 0.45f else 0.25f)
+                color = Color.White.copy(alpha = if (isAmoled) 0.24f else 0.48f)
             ),
             modifier = Modifier.widthIn(max = 500.dp)
         ) {
