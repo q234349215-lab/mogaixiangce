@@ -365,14 +365,14 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "AL-HASAN IBN AL-HAYTHAM",
+                    "哈桑·伊本·海赛姆",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    "The Invention of the Camera & Optics",
+                    "照相机与光学原理的起源",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFFFFE082),
                     textAlign = TextAlign.Center
@@ -380,7 +380,7 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
             }
         }
 
-        // Feature: Al-Hasan Ibn al-Haytham (Alhazen)
+        // Feature: 哈桑·伊本·海赛姆（阿尔哈曾）
         Card(
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
@@ -403,7 +403,7 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            "Born in Basra, Iraq • c. 965 – 1040 CE",
+                            "约公元 965—1040 年，出生于伊拉克巴士拉",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -411,7 +411,7 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
                 }
 
                 Text(
-                    "Long before the modern digital sensor and smartphone camera, the foundational principles of photography were invented by the Iraqi polymath, mathematician, and physicist Al-Hasan Ibn al-Haytham (الحسن ابن الهيثم), born in Basra during the Islamic Golden Age.",
+                    "早在现代数码传感器和智能手机相机出现之前，摄影的基础原理便已由伊拉克博学家、数学家和物理学家哈桑·伊本·海赛姆（الحسن ابن الهيثم）提出。他出生于伊斯兰黄金时代的巴士拉。",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -427,17 +427,17 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
         ) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "1. The Invention of the Camera Obscura",
+                    "1. 暗箱的发明",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    "Ibn al-Haytham was the first to systematically construct and explain the Camera Obscura (which he termed 'Al-Bayt Al-Muthlim' / البيت المظلم — The Darkened Room). He demonstrated that light passing through a tiny pinhole aperture travels in straight rays and projects an inverted, true-to-life image of the outside world onto a flat surface inside.",
+                    "伊本·海赛姆首次系统地建造并解释了暗箱（他称之为“Al-Bayt Al-Muthlim”／البيت المظلم，意为“黑暗之屋”）。他证明，光线穿过细小的针孔后会沿直线传播，并在暗箱内部的平面上投射出外部世界上下颠倒、真实对应的影像。",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
-                    "The word 'Camera' itself originates directly from this concept (from the Arabic 'Qamara' / قمرة and Latin 'camera' meaning a dark chamber).",
+                    "“Camera”（相机）一词也与这一概念有关，其词源可追溯至阿拉伯语“Qamara”／قمرة，以及表示暗室的拉丁语“camera”。",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -455,13 +455,13 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
         ) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "2. Revolutionizing the Science of Vision",
+                    "2. 革新视觉科学",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    "For over a thousand years, ancient Greek philosophers (including Euclid and Ptolemy) believed vision occurred because our eyes emitted invisible rays that touched objects. Ibn al-Haytham refuted this mathematically and experimentally, proving that light reflects from objects and enters the pupil of the eye, correctly identifying the lens and retina's image-forming role.",
+                    "一千多年来，包括欧几里得和托勒密在内的古希腊哲学家都认为，视觉是由眼睛发出不可见的光线并接触物体而产生的。伊本·海赛姆通过数学推导和实验推翻了这一观点，证明光线会从物体反射并进入瞳孔，并正确阐明了晶状体和视网膜在成像中的作用。",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -477,13 +477,13 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
         ) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "3. Kitāb al-Manāẓir & The Scientific Method",
+                    "3. 《光学之书》与科学方法",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    "His landmark 7-volume treatise 'Kitāb al-Manāẓir' (Book of Optics) established modern empirical science. He insisted that scientific truth cannot be accepted by authority or intuition alone, but must be proven through reproducible, controlled experiments and mathematical proofs — establishing the scientific method 600 years before European scientists.",
+                    "他的代表作七卷本《Kitāb al-Manāẓir》（《光学之书》）为现代实证科学奠定了基础。他强调，科学真理不能仅凭权威或直觉来接受，而必须通过可重复的受控实验和数学证明加以验证；这比欧洲科学家系统采用科学方法早了约六百年。",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -496,12 +496,12 @@ fun MesopotamiaOpticsSheet(onClose: () -> Unit) {
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    "Mesopotamian Heritage & Optics Legacy",
+                    "美索不达米亚文明与光学传承",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "From the earliest mathematics, astronomy, and cuneiform writing in ancient Sumer, Babylon, and Mesopotamia, to the groundbreaking optics of Basra that created the Camera: Iris Gallery honors this timeless heritage of preserving visual memories.",
+                    "从古代苏美尔、巴比伦和美索不达米亚最早的数学、天文学与楔形文字，到巴士拉开创性的光学研究及暗箱原理，Iris 相册向这段悠久历史致敬，也延续了用影像保存记忆的传统。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
