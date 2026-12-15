@@ -26,6 +26,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -789,7 +791,11 @@ fun VideoPage(
             modifier = Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = 24.dp)
                 .navigationBarsPadding()
                 .padding(top = if (compactLandscape) 4.dp else 128.dp,
-                    bottom = if (compactLandscape) 76.dp else 128.dp),
+                    bottom = if (compactLandscape) 76.dp else 128.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(Color.Black.copy(alpha = 0.58f), RoundedCornerShape(28.dp))
+                .border(1.dp, Color.White.copy(alpha = 0.24f), RoundedCornerShape(28.dp))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AnimatedVisibility(scrubbing && preview != null) {
