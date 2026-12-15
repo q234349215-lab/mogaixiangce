@@ -1,50 +1,30 @@
-name: Import upstream Iris Gallery
+name: Build Android Gallery APK
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/import-upstream.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  import:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout destination
+      - name: Checkout source
         uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
-          fetch-depth: 0
-      - name: Checkout upstream source
-        uses: actions/checkout@v4
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          repository: MohamadOday/iris-gallery
-          path: upstream
-          fetch-depth: 1
-      - name: Copy source tree
-        run: |
-          rsync -a --exclude='.git' --exclude='.github/workflows/import-upstream.yml' --exclude='.github/workflows/release.yml' upstream/ ./
-          rm -rf upstream
-          cat > README.md <<'EOF'
-          # 相册
-
-          基于 [Iris Gallery](https://github.com/MohamadOday/iris-gallery) 的 Android 相册项目。
-          当前仓库用于中文化与透明液态玻璃界面改造。
-
-          ## 构建
-
-          使用 Android Studio 打开项目，或运行：
-
-          ```bash
-          ./gradlew assembleDebug
-          ```
-          EOF
-      - name: Commit imported source
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Import upstream Iris Gallery source"
-            git push origin HEAD:main
-          fi
+          name: 相册-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
