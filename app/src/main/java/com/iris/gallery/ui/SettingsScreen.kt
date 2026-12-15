@@ -3329,11 +3329,36 @@ private data class SettingsHubEntry(
 @Composable
 private fun SettingsHubGroupCard(entries: List<SettingsHubEntry>) {
     Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.48f)
+        ),
+        border = BorderStroke(
+            1.dp,
+            Brush.verticalGradient(
+                listOf(
+                    Color.White.copy(alpha = 0.72f),
+                    Color.White.copy(alpha = 0.22f),
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                )
+            )
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 12.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.18f),
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.04f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+                        )
+                    )
+                )
+        ) {
             entries.forEachIndexed { index, entry ->
                 if (index > 0) {
                     HorizontalDivider(
