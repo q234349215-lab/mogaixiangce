@@ -1,6 +1,7 @@
 package com.picpick.android
 
 import android.Manifest
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.content.ContentUris
 import android.content.Intent
@@ -16,6 +17,7 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -96,7 +98,7 @@ fun PicPickScreen() {
         if (result.values.any { it }) load() else message = "请允许访问照片后使用"
     }
     val deleteLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-        if (result.resultCode == RESULT_OK) { load(); message = "已完成删除" } else message = "删除已取消"
+        if (result.resultCode == Activity.RESULT_OK) { load(); message = "已完成删除" } else message = "删除已取消"
     }
 
     LaunchedEffect(Unit) {
