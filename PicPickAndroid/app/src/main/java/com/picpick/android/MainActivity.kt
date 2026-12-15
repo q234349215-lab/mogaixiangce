@@ -39,6 +39,7 @@ import coil.compose.AsyncImage
 import java.text.DateFormat
 import java.util.Date
 import java.util.Calendar
+import kotlinx.coroutines.delay
 
 data class Photo(val uri: Uri, val date: Long, val size: Long, val name: String)
 
@@ -101,6 +102,17 @@ fun PicPickScreen() {
         if (result.resultCode == Activity.RESULT_OK) { load(); message = "已完成删除" } else message = "删除已取消"
     }
 
+    LaunchedEffect(message) {
+        if (message != null) {
+            delay(2500)
+            message = null
+        }
+    }
+
+    LaunchedEffect(fromDate, toDate) {
+        if (fromDate != null && (context.checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED || context.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED || (Build.VERSION.SDK_INT >= 34 && context.checkSelfPermission(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED) == PackageManager.PERMISSION_GRANTED))) load()
+    }
+
     LaunchedEffect(Unit) {
         val perms = if (Build.VERSION.SDK_INT >= 34) arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
             else if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
@@ -131,7 +143,6 @@ fun PicPickScreen() {
                             DatePickerDialog(context, { _, y, m, d ->
                                 cal.set(y, m, d, 0, 0, 0); fromDate = cal.timeInMillis
                                 cal.set(y, m, d, 23, 59, 59); toDate = cal.timeInMillis
-                                load()
                             }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
                         }) { Icon(Icons.Default.DateRange, "日期筛选") }
                     }
@@ -211,7 +222,7 @@ fun PicPickScreen() {
                         Spacer(Modifier.weight(1f))
                     }
                 }
-                message?.let { Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(4.dp)); message = null }
+                message?.let { Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(4.dp)) }
             }
         }
         if (showDelete) AlertDialog(
