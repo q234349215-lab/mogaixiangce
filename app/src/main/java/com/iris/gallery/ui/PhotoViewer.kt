@@ -1622,11 +1622,20 @@ internal fun PhotoViewer(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.80f),
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
                 shape = RoundedCornerShape(32.dp),
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.26f)),
-                tonalElevation = 6.dp,
-                shadowElevation = 10.dp,
+                border = BorderStroke(
+                    1.dp,
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.82f),
+                            Color.White.copy(alpha = 0.24f),
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                        )
+                    )
+                ),
+                tonalElevation = 2.dp,
+                shadowElevation = 18.dp,
             ) {
               val isFav = current.id in favorites || (current.pairedRaw != null && current.pairedRaw.id in favorites)
               val favScale by animateFloatAsState(
@@ -1635,7 +1644,18 @@ internal fun PhotoViewer(
                   label = "fav_scale"
               )
               Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.White.copy(alpha = 0.20f),
+                                MaterialTheme.colorScheme.surface.copy(alpha = 0.06f),
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+                            )
+                        )
+                    )
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
