@@ -3,6 +3,7 @@
 package com.iris.gallery.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -280,11 +283,32 @@ internal fun VaultContent(
                 ) {
                     items(filteredVaultAlbums, key = { it.name }) { album ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.52f),
+                            border = BorderStroke(
+                                1.dp,
+                                Brush.verticalGradient(
+                                    listOf(
+                                        Color.White.copy(alpha = 0.64f),
+                                        Color.White.copy(alpha = 0.18f),
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                                    )
+                                )
+                            ),
+                            shadowElevation = 8.dp,
+                            tonalElevation = 1.dp,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(
+                                            Color.White.copy(alpha = 0.14f),
+                                            MaterialTheme.colorScheme.surface.copy(alpha = 0.04f),
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.07f)
+                                        )
+                                    )
+                                )
                                 .combinedClickable(onClick = { onSelectLockedAlbum(album.name) })
                         ) {
                             Row(
