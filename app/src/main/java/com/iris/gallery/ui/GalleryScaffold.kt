@@ -255,12 +255,12 @@ internal fun filterMediaList(list: List<MediaImage>, query: String): List<MediaI
 }
 
 private enum class MediaFormatFilter(val label: String) {
-    ALL("All"),
-    VIDEOS("Videos"),
+    ALL("全部"),
+    VIDEOS("视频"),
     RAW("RAW"),
-    GIF("GIFs"),
-    PANORAMA("Panoramas"),
-    MOTION("Motion Photos"),
+    GIF("GIF"),
+    PANORAMA("全景照片"),
+    MOTION("动态照片"),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
