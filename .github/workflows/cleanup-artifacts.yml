@@ -1,0 +1,36 @@
+name: Clean old Actions artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cleanup-artifacts.yml
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_LATEST: "${{ 0 }}"
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t ids < <(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --jq '.artifacts[].id')
+          keep="${KEEP_LATEST:-0}"
+          echo "Found ${#ids[@]} artifacts; keeping newest ${keep}."
+          for i in "${!ids[@]}"; do
+            if (( i < keep )); then
+              echo "Keeping artifact ${ids[$i]}"
+              continue
+            fi
+            echo "Deleting artifact ${ids[$i]}"
+            gh api --silent --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ids[$i]}"
+          done
+          echo "Artifact cleanup completed."
